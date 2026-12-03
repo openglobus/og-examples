@@ -1120,5 +1120,17 @@
       "geosphere"
     ],
     "image": ""
+  },
+  {
+    "label": "Runtime Extension",
+    "id": "runtimeExtension",
+    "tags": [
+      "extension",
+      "runtime",
+      "load",
+      "npm",
+      "jsDelivr"
+    ],
+    "image": ""
   }
 ]
