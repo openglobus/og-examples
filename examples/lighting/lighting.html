@@ -36,7 +36,7 @@ var globe = new Globe({
     fontsSrc: "../../external/og/lib/res/fonts"
 });
 
-globe.planet.addControl(new control.Lighting());
+globe.extensions.load("https://cdn.jsdelivr.net/npm/@openglobus/ext-lighting/dist/index.js");
 globe.planet.addControl(new control.LayerSwitcher());
 globe.planet.addControl(new control.TimelineControl());
 

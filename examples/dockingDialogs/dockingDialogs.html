@@ -83,17 +83,21 @@ dockManager.attach(timeline._dialog);
 globe.planet.addControl(new control.LayerSwitcher());
 
 const debugInfo = new control.DebugInfo();
-const lighting = new control.Lighting();
-
 globe.planet.addControl(debugInfo);
-globe.planet.addControl(lighting);
 
 // These two do not ask for a side themselves, so dock them to the left.
 // A hidden dialog costs no room: the side opens when the dialog shows up.
-for (const c of [debugInfo, lighting]) {
+const dockLeft = (c) => {
     dockManager.dock(c._dialog, "left");
     c._dialog.show();
-}
+};
+
+dockLeft(debugInfo);
+
+// The lighting dialog is an extension, see https://github.com/openglobus/og-extensions
+globe.extensions.load("https://cdn.jsdelivr.net/npm/@openglobus/ext-lighting/dist/index.js").then((lighting) => {
+    dockLeft(lighting.exports);
+});
 </script>
 </body>
 </html>

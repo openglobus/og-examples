@@ -1,8 +1,8 @@
 <html>
 <head>
     <title>Lower Resolution | OpenGlobus Example</title>
-    <meta name="description" content="OpenGlobus example: Lower Resolution." />
-    <meta name="keywords" content="lower, resolution" />
+    <meta name="description" content="OpenGlobus example: Lower Resolution."/>
+    <meta name="keywords" content="lower, resolution"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../external/og/lib/og.css" type="text/css"/>
 </head>
@@ -32,7 +32,7 @@
         name: "Earth",
         terrain: new GlobusRgbTerrain("LowResTerrain", {
             //decreased x2 grid resolution
-            gridSizeByZoom:[64, 32, 16, 8, 8, 8, 16, 16, 16, 16, 16, 32, 32, 32, 32, 32, 32, 32, 16, 16, 8, 8]
+            gridSizeByZoom: [64, 32, 16, 8, 8, 8, 16, 16, 16, 16, 16, 32, 32, 32, 32, 32, 32, 32, 16, 16, 8, 8]
         }),
         layers: [osm, sat],
         resourcesSrc: "../../external/og/lib/res",
@@ -43,9 +43,10 @@
 
     globus.planet.addControls([
         new control.LayerSwitcher(),
-        new control.Lighting(),
         new control.TimelineControl()
     ]);
+
+    globus.extensions.load("https://cdn.jsdelivr.net/npm/@openglobus/ext-lighting/dist/index.js");
 
     // Lower graphics quality
     globus.planet.setLodSize(356, 562);

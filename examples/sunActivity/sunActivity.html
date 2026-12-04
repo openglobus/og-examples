@@ -1,10 +1,10 @@
 <html>
 <head>
     <title>Sun Activity | OpenGlobus Example</title>
-    <meta name="description" content="OpenGlobus example: Sun Activity." />
-    <meta name="keywords" content="sun, activity" />
+    <meta name="description" content="OpenGlobus example: Sun Activity."/>
+    <meta name="keywords" content="sun, activity"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../../external/og/lib/og.css" type="text/css" />
+    <link rel="stylesheet" href="../../external/og/lib/og.css" type="text/css"/>
     <style>
         #sunPanel {
             position: absolute;
@@ -101,21 +101,21 @@
     </div>
     <label id="nativeDateTimeField" hidden>
         <span class="sun-panel__label">Local solar time</span>
-        <input id="sunDateTime" type="datetime-local" step="60" />
+        <input id="sunDateTime" type="datetime-local" step="60"/>
     </label>
     <div id="fallbackDateTime" class="sun-panel__fallback" hidden>
         <label>
             <span class="sun-panel__label">Local solar date</span>
-            <input id="sunDate" type="date" />
+            <input id="sunDate" type="date"/>
         </label>
         <label class="sun-panel__slider">
             <span>Hour</span>
-            <input id="sunHour" type="range" min="0" max="23" step="1" />
+            <input id="sunHour" type="range" min="0" max="23" step="1"/>
             <output id="sunHourValue">00</output>
         </label>
         <label class="sun-panel__slider">
             <span>Minute</span>
-            <input id="sunMinute" type="range" min="0" max="59" step="1" />
+            <input id="sunMinute" type="range" min="0" max="59" step="1"/>
             <output id="sunMinuteValue">00</output>
         </label>
     </div>
@@ -143,11 +143,10 @@
         fontsSrc: "../../external/og/lib/res/fonts"
     });
 
-    const timeline = new control.TimelineControl({ current: initialDateTime });
-    globus.planet.addControls([
-        new control.Lighting(),
-        timeline
-    ]);
+    const timeline = new control.TimelineControl({current: initialDateTime});
+    globus.planet.addControl(timeline);
+
+    globus.extensions.load("https://cdn.jsdelivr.net/npm/@openglobus/ext-lighting/dist/index.js");
 
     const nativeDateTimeField = document.getElementById("nativeDateTimeField");
     const nativeDateTimeInput = document.getElementById("sunDateTime");
