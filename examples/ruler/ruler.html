@@ -33,11 +33,10 @@ var globus = new Globe({
     fontsSrc: "../../external/og/lib/res/fonts"
 });
 
-let ruler = new control.RulerSwitcher({
-    ignoreTerrain: false
+// The ruler is an extension, see https://github.com/openglobus/og-extensions
+globus.extensions.load("https://cdn.jsdelivr.net/npm/@openglobus/ext-ruler@1/dist/index.js").then((ruler) => {
+    ruler.exports.ruler.ignoreTerrain = false;
 });
-
-globus.planet.addControl(ruler);
 </script>
 </body>
 

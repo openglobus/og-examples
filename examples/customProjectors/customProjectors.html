@@ -68,10 +68,12 @@
     // Straight above the ball, looking down at it.
     globe.planet.viewLonLat(new LonLat(BALL_POSITION.lon, BALL_POSITION.lat, 20000));
 
-    globe.planet.addControls([
-        new control.LayerSwitcher(),
-        new control.EntityEditor({editMode: "yaw"})
-    ]);
+    globe.planet.addControl(new control.LayerSwitcher());
+
+    // The entity editor is an extension, see https://github.com/openglobus/og-extensions
+    globe.extensions.load("https://cdn.jsdelivr.net/npm/@openglobus/ext-entity-editor@2/dist/index.js").then((editor) => {
+        editor.exports.editMode = "yaw";
+    });
 
     // The parent entity. Everything else hangs off it.
     const ball = new Entity({

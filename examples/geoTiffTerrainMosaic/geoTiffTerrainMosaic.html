@@ -94,9 +94,10 @@
     globe.planet.addControls([
         new control.LayerSwitcher(),
         new control.ToggleWireframe(),
-        new control.ElevationProfileControl(),
         new control.TimelineControl()
     ]);
+
+    globe.extensions.load("https://cdn.jsdelivr.net/npm/@openglobus/ext-elevation-profile@1/dist/index.js");
 </script>
 </body>
 </html>

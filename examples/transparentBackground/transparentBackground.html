@@ -216,15 +216,18 @@
 
             function addGlobeControls(globe) {
                 globe.planet.addControls([
-                    new control.EntityEditor(),
                     new control.LayerSwitcher(),
                     new control.ToggleWireframe(),
                     new control.TimelineControl(),
                     new control.OrthoSwitcher(),
-                    new control.RulerSwitcher(),
-                    new control.ElevationProfileControl(),
                     new control.DebugInfo(),
                     new control.Lighting()
+                ]);
+
+                globe.extensions.load([
+                    "https://cdn.jsdelivr.net/npm/@openglobus/ext-entity-editor@2/dist/index.js",
+                    "https://cdn.jsdelivr.net/npm/@openglobus/ext-ruler@1/dist/index.js",
+                    "https://cdn.jsdelivr.net/npm/@openglobus/ext-elevation-profile@1/dist/index.js"
                 ]);
             }
 

@@ -54,7 +54,6 @@
         Gltf,
         XYZ,
         moon,
-        control,
         ui
     } from "../../external/og/lib/og.es.js";
 
@@ -118,9 +117,6 @@
     globe.planet.renderer.controls.SimpleSkyBackground.colorOne = "rgb(0, 0, 0)";
     globe.planet.renderer.controls.SimpleSkyBackground.colorTwo = "rgb(0, 0, 0)";
 
-    const dragAndDrop = new control.DragAndDrop();
-    globe.planet.addControl(dragAndDrop);
-
     // Low oblique view: the look point is on the ground 126 m ahead and 82 m below the eye, which
     // tilts the camera by about 33 degrees down. The ground is 1858.6 m there, 1876 m under the eye.
     const EYE = new LonLat(17.4027454513517, -5.765216799989668, 1940.2);
@@ -128,32 +124,40 @@
 
     globe.planet.camera.setLonLat(EYE, LOOK);
 
-    let entityEditor = new control.EntityEditor({ visibility: true });
-    let entityTree = new control.EntityTree({ entityEditor, visibility: true });
-
-    globe.planet.addControl(entityEditor);
-    globe.planet.addControl(entityTree);
-
-    dockManager.dock(entityTree._dialog, "right", "start");
-    dockManager.dock(entityEditor._dialog, "right", "end");
-
-    entityEditor.events.on("select", (entity) => {
-        entityTree.addEntity(entity);
-    });
-
     // Centered hint, hidden after the first object is added
     const hint = document.createElement("div");
     hint.id = "dnd-hint";
     hint.textContent = "Drag and drop a GLTF, GLB or OBJ model onto the Moon";
     globeDialog.container.appendChild(hint);
 
-    const hideHint = () => {
-        hint.remove();
-        dragAndDrop.geoObjectsLayer.events.off("entityadd", hideHint);
-        dragAndDrop.markersLayer.events.off("entityadd", hideHint);
-    };
-    dragAndDrop.geoObjectsLayer.events.on("entityadd", hideHint);
-    dragAndDrop.markersLayer.events.on("entityadd", hideHint);
+    // The controls are extensions, see https://github.com/openglobus/og-extensions
+    globe.extensions.load([
+        "https://cdn.jsdelivr.net/npm/@openglobus/ext-drag-and-drop@1/dist/index.js",
+        "https://cdn.jsdelivr.net/npm/@openglobus/ext-entity-editor@2/dist/index.js",
+        "https://cdn.jsdelivr.net/npm/@openglobus/ext-entity-tree@1/dist/index.js"
+    ]).then(([dragAndDrop, editor, tree]) => {
+        const entityEditor = editor.exports;
+        const entityTree = tree.exports;
+
+        entityEditor.show();
+        entityTree.show();
+
+        dockManager.dock(entityTree._dialog, "right", "start");
+        dockManager.dock(entityEditor._dialog, "right", "end");
+
+        entityEditor.events.on("select", (entity) => {
+            entityTree.addEntity(entity);
+        });
+
+        const { geoObjectsLayer, markersLayer } = dragAndDrop.exports;
+        const hideHint = () => {
+            hint.remove();
+            geoObjectsLayer.events.off("entityadd", hideHint);
+            markersLayer.events.off("entityadd", hideHint);
+        };
+        geoObjectsLayer.events.on("entityadd", hideHint);
+        markersLayer.events.on("entityadd", hideHint);
+    });
 
     window.globe = globe;
 </script>

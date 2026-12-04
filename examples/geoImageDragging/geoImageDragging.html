@@ -44,7 +44,7 @@
         fontsSrc: "../../external/og/lib/res/fonts"
     });
 
-    globus.planet.addControl(new control.GeoImageDragControl());
+    globus.extensions.load("https://cdn.jsdelivr.net/npm/@openglobus/ext-geoimage-drag@1/dist/index.js");
 
     globus.planet.flyExtent(img.getExtent());
 </script>
