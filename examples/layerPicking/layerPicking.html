@@ -41,14 +41,14 @@
         fontsSrc: "../../external/og/lib/res/fonts"
     });
 
-    // a layer with properties.visibleExtent is drawn and picked only inside it
+    // a layer with properties.visibleExtent is drawn and picked only inside it,
+    // so the overlapping layers keep their exact rectangles, a click brings a layer to front
     await globus.extensions.load("https://cdn.jsdelivr.net/npm/@openglobus/ext-visible-extent/dist/index.js");
 
-    // the layers overlap, each is drawn only in its own band, so all three stay on the map side by side
     var osm = new XYZ("OpenStreetMap", {
         specular: [0.0003, 0.00012, 0.00001],
         extent: [[-130, 21], [-87, 58]],
-        properties: { visibleExtent: [[-130, 24.5], [-106, 48]] },
+        properties: { visibleExtent: [[-130, 21], [-87, 58]] },
         shininess: 20,
         diffuse: [0.89, 0.9, 0.83],
         isBaseLayer: false,
@@ -59,21 +59,22 @@
 
     var sat = new Bing(null, {
         extent: [[-106, 29], [-71, 52]],
-        properties: { visibleExtent: [[-106, 24.5], [-87, 48]] },
+        properties: { visibleExtent: [[-106, 29], [-71, 52]] },
         isBaseLayer: false,
         visibility: true
     });
 
-    var states = new WMS("USA Population", {
+    var states = new WMS("USA States", {
         extent: [[-127, 24.5], [-66.5, 48]],
-        properties: { visibleExtent: [[-87, 24.5], [-66.5, 48]] },
+        properties: { visibleExtent: [[-127, 24.5], [-66.5, 48]] },
         opacity: 0.7,
         visibility: true,
         isBaseLayer: false,
-        url: "https://openglobus.org/geoserver/topp/wms",
-        layers: "topp:states",
+        url: "https://tigerweb.geo.census.gov/arcgis/services/TIGERweb/tigerWMS_Current/MapServer/WMSServer",
+        layers: "13",
         extra: {
-            transparent: true
+            transparent: true,
+            styles: ""
         }
     });
 
