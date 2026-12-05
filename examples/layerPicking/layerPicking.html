@@ -64,17 +64,17 @@
         visibility: true
     });
 
-    var states = new WMS("USA States", {
+    var states = new WMS("USA Population", {
         extent: [[-127, 24.5], [-66.5, 48]],
         properties: { visibleExtent: [[-127, 24.5], [-66.5, 48]] },
         opacity: 0.7,
         visibility: true,
         isBaseLayer: false,
-        url: "https://tigerweb.geo.census.gov/arcgis/services/TIGERweb/tigerWMS_Current/MapServer/WMSServer",
-        layers: "13",
+        url: "https://gs-stable.geosolutionsgroup.com/geoserver/wms",
+        layers: "terradex:states",
         extra: {
             transparent: true,
-            styles: ""
+            styles: "topp:population___c96bbfe0-776b-11eb-86da-013c249a6fe2"
         }
     });
 
