@@ -581,6 +581,23 @@
     "image": ""
   },
   {
+    "label": "My Planet Extension",
+    "id": "myPlanetExtension",
+    "tags": [
+      "Planet",
+      "extension",
+      "runtime",
+      "procedural",
+      "ProceduralTerrain",
+      "CanvasTiles",
+      "SkyBox",
+      "cube",
+      "EquiangularCubeQuadTreeStrategy",
+      "jsDelivr"
+    ],
+    "image": ""
+  },
+  {
     "label": "Procedural Terrain",
     "id": "proceduralTerrain",
     "tags": [

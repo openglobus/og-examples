@@ -1,0 +1,66 @@
+<html>
+<head>
+    <title>My Planet Extension | OpenGlobus Example</title>
+    <meta charset="utf-8"/>
+    <meta name="description"
+          content="OpenGlobus example: a procedural Moon-like planet with craters, loaded at runtime from the openglobus-ext-my-planet extension on jsDelivr."/>
+    <meta name="keywords"
+          content="Planet, extension, runtime, procedural, ProceduralTerrain, CanvasTiles, SkyBox, cube, EquiangularCubeQuadTreeStrategy, jsDelivr"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../external/og/lib/og.css" type="text/css"/>
+</head>
+<body style="margin:0;">
+<div id="globus" style="width:100%;height:100%"></div>
+<script type="module" id="og-sandbox-script">
+
+    'use strict';
+
+    import {
+        Globe,
+        Ellipsoid,
+        EquiangularCubeQuadTreeStrategy,
+        LonLat,
+        control,
+        scene
+    } from "../../external/og/lib/og.es.js";
+
+    const ellipsoid = new Ellipsoid(1800000, 1800000);
+
+    window.globe = new Globe({
+        target: "globus",
+        name: "MyPlanet",
+        ellipsoid,
+        quadTreeStrategyPrototype: EquiangularCubeQuadTreeStrategy,
+        nightTextureSrc: null,
+        specularTextureSrc: null,
+        resourcesSrc: "../../external/og/lib/res",
+        fontsSrc: "../../external/og/lib/res/fonts",
+        navigation: {
+            mode: "free"
+        },
+        skybox: new scene.SkyBox({
+            px: "./px.webp",
+            nx: "./nx.webp",
+            py: "./py.webp",
+            ny: "./ny.webp",
+            pz: "./pz.webp",
+            nz: "./nz.webp"
+        })
+    });
+
+    globe.planet.camera.setLonLat(new LonLat(0, 0, 5000000));
+    const timeline = new control.TimelineControl();
+    globe.planet.addControls([timeline]);
+    timeline._dialog.hide();
+
+    // The "@openglobus/og" imports of the extension get the og of this page
+    const {exports} = await globe.extensions.load("https://cdn.jsdelivr.net/npm/openglobus-ext-my-planet@1/dist/index.js");
+
+    globe.planet.addLayer(new exports.MyPlanetLayer("MyPlanetLayer"));
+    globe.planet.setTerrain(new exports.MyPlanetTerrain("MyPlanetTerrain"));
+
+    const atmosphere = globe.planet.atmosphereControl;
+    atmosphere.setParameters({...atmosphere.parameters, ...exports.MY_PLANET_ATMOSPHERE});
+</script>
+</body>
+</html>
