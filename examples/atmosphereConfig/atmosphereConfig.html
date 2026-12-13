@@ -1,0 +1,91 @@
+<html>
+<head>
+    <title>Atmosphere Config | OpenGlobus Example</title>
+    <meta name="description"
+          content="OpenGlobus example: Lighting and AtmosphereConfig dialogs docked to the left, the globe on the right and a TimelineControl below it to watch the atmosphere change over the day."/>
+    <meta name="keywords"
+          content="atmosphere, AtmosphereConfig, Lighting, TimelineControl, dock, DockManager, Dialog, ui"/>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../external/og/lib/og.css" type="text/css"/>
+    <style>
+        html, body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        #app {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module" id="og-sandbox-script">
+    "use strict";
+
+    import {
+        Globe,
+        GlobusRgbTerrain,
+        OpenStreetMap,
+        Bing,
+        LonLat,
+        control,
+        ui
+    } from "../../external/og/lib/og.es.js";
+
+    const app = document.getElementById("app");
+
+    const dockManager = new ui.DockManager({
+        host: app
+    });
+
+    const globeDialog = new ui.Dialog({
+        title: "Globe",
+        dock: "center",
+        hideToolbar: true
+    });
+
+    globeDialog.appendTo(app);
+
+    dockManager.attach(globeDialog);
+
+    const globe = new Globe({
+        target: globeDialog.container,
+        name: "Earth",
+        terrain: new GlobusRgbTerrain(),
+        layers: [new OpenStreetMap(null, {visibility: false}), new Bing()],
+        atmosphereEnabled: true,
+        uiContainer: app,
+        resourcesSrc: "../../external/og/lib/res",
+        fontsSrc: "../../external/og/lib/res/fonts"
+    });
+
+    globe.planet.camera.setLonLat(new LonLat(6.87, 45.93, 25000), new LonLat(10.0, 46.4, 3000));
+
+    // Both dialogs are extensions, see https://github.com/openglobus/og-extensions
+    const [lighting, atmosphere] = await globe.extensions.load([
+        "https://cdn.jsdelivr.net/npm/@openglobus/ext-lighting/dist/index.js",
+        "https://cdn.jsdelivr.net/npm/@openglobus/ext-atmosphere-config/dist/index.js"
+    ]);
+
+    // The first dialog docked to a side sets its width.
+    lighting.exports._dialog.el.style.width = "480px";
+
+    for (const c of [lighting.exports, atmosphere.exports]) {
+        dockManager.dock(c._dialog, "left");
+        c._dialog.show();
+    }
+    
+    globe.planet.addControl(new control.TimelineControl());
+
+    // Not docked: opens floating, but can be dragged to any edge.
+    globe.planet.addControl(new control.LayerSwitcher());
+</script>
+</body>
+</html>

@@ -1,5 +1,19 @@
 [
   {
+    "label": "Atmosphere Config",
+    "id": "atmosphereConfig",
+    "tags": [
+      "atmosphere",
+      "AtmosphereConfig",
+      "Lighting",
+      "TimelineControl",
+      "LayerSwitcher",
+      "dock",
+      "DockManager"
+    ],
+    "image": ""
+  },
+  {
     "label": "Augmented Reality",
     "id": "ar",
     "tags": [
