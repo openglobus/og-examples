@@ -162,7 +162,8 @@
       "TimelineControl",
       "DebugInfo",
       "Lighting",
-      "LayerSwitcher"
+      "LayerSwitcher",
+      "Theme"
     ],
     "image": ""
   },
