@@ -156,6 +156,7 @@
     globe.planet.addControl(new control.TimelineControl());
     globe.planet.addControl(new control.LayerSwitcher());
     globe.planet.addControl(new control.OrthoSwitcher());
+    globe.planet.addControl(new control.PlanetCascadeShadowMap());
     globe.extensions.load("https://cdn.jsdelivr.net/npm/@openglobus/ext-elevation-profile/dist/index.js");
     globe.extensions.load("https://cdn.jsdelivr.net/npm/@openglobus/ext-ruler/dist/index.js").then((ruler) => {
         ruler.exports.ruler.ignoreTerrain = false;
