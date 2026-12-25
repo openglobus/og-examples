@@ -591,7 +591,8 @@
       "EquiangularCubeQuadTreeStrategy",
       "CubeRgbTerrain",
       "Space",
-      "NASA"
+      "NASA",
+      "shadow"
     ],
     "image": ""
   },
@@ -647,7 +648,8 @@
       "terrain",
       "worker",
       "Label",
-      "math"
+      "math",
+      "shadow"
     ],
     "image": ""
   },
@@ -772,7 +774,8 @@
     "id": "sunPosition",
     "tags": [
       "sun",
-      "position"
+      "position",
+      "shadow"
     ],
     "image": ""
   },
