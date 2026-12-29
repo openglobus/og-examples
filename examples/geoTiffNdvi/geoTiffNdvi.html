@@ -2,7 +2,7 @@
 <head>
     <title>GeoTIFF NDVI | OpenGlobus Example</title>
     <meta name="description" content="OpenGlobus example: NDVI vegetation index calculated on the fly from the bands of a cloud optimized GeoTIFF." />
-    <meta name="keywords" content="GeoTIFF, COG, NDVI, expression, bands, vegetation, Layer" />
+    <meta name="keywords" content="GeoTIFF, COG, NDVI, bandFunction, bands, vegetation, Layer" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../external/og/lib/og.css">
 </head>
@@ -16,7 +16,9 @@
     import {
         Globe,
         OpenStreetMap,
-        GeoTIFFLayer
+        GeoTIFFLayer,
+        control,
+        geotiff
     } from "../../external/og/lib/og.es.js";
 
     var globus = new Globe({
@@ -27,23 +29,43 @@
         fontsSrc: "../../external/og/lib/res/fonts"
     });
 
+    globus.planet.addControl(new control.LayerSwitcher());
+
+    // Custom band function: NDVI of the vegetation only, NaN makes the other pixels transparent
+    geotiff.BAND_FUNCTIONS.vegetation = ([nir, red], result, isNoData, { min }) => {
+        for (let i = 0; i < result.length; i++) {
+            if (isNoData(nir[i]) || isNoData(red[i])) {
+                result[i] = NaN;
+                continue;
+            }
+            const ndvi = (nir[i] - red[i]) / (nir[i] + red[i]);
+            result[i] = ndvi >= min ? ndvi : NaN;
+        }
+    };
+
     // PlanetScope image with 4 bands: 1 - blue, 2 - green, 3 - red, 4 - near infrared
+    var src = "https://storage.googleapis.com/pdd-stac/disasters/hurricane-harvey/0831/20170831_172754_101c_3B_AnalyticMS.tif";
+
+    // the remote file is read by 512 KB blocks, so a tile takes fewer requests,
+    // 64 cached blocks take about 32 MB
+    var requestOptions = {
+        blockSize: 512 * 1024,
+        cacheSize: 64
+    };
+
     var ndvi = new GeoTIFFLayer("NDVI", {
-        src: "https://storage.googleapis.com/pdd-stac/disasters/hurricane-harvey/0831/20170831_172754_101c_3B_AnalyticMS.tif",
-        // the remote file is read by 512 KB blocks, so a tile takes fewer requests,
-        // 64 cached blocks take about 32 MB
-        requestOptions: {
-            blockSize: 512 * 1024,
-            cacheSize: 64
-        },
+        src: src,
+        requestOptions: requestOptions,
         renderOptions: {
             single: {
-                // formula calculated for every pixel, b1..bN are the band values.
-                // NDVI = (NIR - Red) / (NIR + Red)
-                expression: "(b4 - b3) / (b4 + b3)",
-                // formula result from -0.2 to 0.8 is painted with the whole palette
+                // function that calculates the pixels, available: normalizedDifference, ratio, difference,
+                // your own one can be added to geotiff.BAND_FUNCTIONS, see the next layer, or set here as a callback
+                bandFunction: "normalizedDifference",
+                // bands for the function: NDVI = (NIR - Red) / (NIR + Red)
+                bands: [4, 3],
+                // function result from -0.2 to 0.8 is painted with the whole palette
                 domain: [-0.2, 0.8],
-                // color palette for the formula result, available:
+                // color palette for the function result, available:
                 // viridis, inferno, turbo, magma, plasma, rainbow, jet, hsv, hot, cool,
                 // spring, summer, autumn, winter, bone, copper, greys, ylgnbu, greens, ylorrd,
                 // bluered, rdbu, picnic, portland, blackbody, earth, electric, redblue, coolwarm
@@ -52,7 +74,24 @@
         }
     });
 
+    // The same image, painted with the custom function over the first layer
+    var vegetation = new GeoTIFFLayer("Vegetation (custom function)", {
+        src: src,
+        requestOptions: requestOptions,
+        renderOptions: {
+            single: {
+                bandFunction: "vegetation",
+                bands: [4, 3],
+                // constants for the function, pixels with NDVI below min are not painted
+                params: { min: 0.2 },
+                domain: [0.2, 0.5],
+                colorScale: "winter"
+            }
+        }
+    });
+
     globus.planet.addLayer(ndvi);
+    globus.planet.addLayer(vegetation);
 
     ndvi.whenReady().then(function () {
         document.getElementById("loading").style.display = "none";

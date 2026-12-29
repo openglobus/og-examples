@@ -332,7 +332,7 @@
       "GeoTIFF",
       "COG",
       "NDVI",
-      "expression",
+      "bandFunction",
       "bands",
       "GeoTIFFLayer",
       "Layer"
