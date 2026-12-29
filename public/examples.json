@@ -178,7 +178,9 @@
       "Moon",
       "DragAndDrop",
       "EntityEditor",
-      "EntityTree"
+      "EntityTree",
+      "TimelineControl",
+      "shadow"
     ],
     "image": ""
   },
